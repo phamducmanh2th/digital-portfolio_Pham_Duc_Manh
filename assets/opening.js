@@ -1,7 +1,6 @@
 (()=>{'use strict';
  const root=document.documentElement, layer=document.getElementById('pdm-opening');
- const skip=document.getElementById('pdm-opening-skip');
- if(!layer||!skip)return;
+ if(!layer)return;
  if(!root.classList.contains('pdm-opening-active')){layer.remove();return;}
  const drum=layer.querySelector('.drum'), cine=layer.querySelector('.cine'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let done=false, revealTimer=0, endTimer=0, hiddenSiblings=[];
@@ -9,15 +8,13 @@
  const finish=()=>{
   if(done)return;done=true;clearTimeout(revealTimer);clearTimeout(endTimer);clearTimeout(window.pdmOpeningGuard);
   contentReveal();root.classList.remove('pdm-opening-active','pdm-opening-preparing','pdm-opening-playing');
-  hiddenSiblings.forEach(el=>el.inert=false);layer.setAttribute('aria-hidden','true');skip.tabIndex=-1;
-  if(document.activeElement===skip)document.activeElement.blur();
+  hiddenSiblings.forEach(el=>el.inert=false);layer.setAttribute('aria-hidden','true');
   layer.remove();window.dispatchEvent(new Event('pdm:opening-end'));
  };
  try{
-  layer.removeAttribute('aria-hidden');skip.tabIndex=0;
+  layer.removeAttribute('aria-hidden');
   hiddenSiblings=Array.from(document.body.children).filter(el=>el!==layer&&el.tagName!=='SCRIPT'&&!el.inert);
   hiddenSiblings.forEach(el=>el.inert=true);
-  skip.addEventListener('click',finish);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!done){e.preventDefault();finish()}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
   window.addEventListener('pagehide',finish,{once:true});
