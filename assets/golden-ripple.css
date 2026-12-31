@@ -1,0 +1,18 @@
+/* Golden Ripple — static until a user interacts, no recurring animation. */
+@media(prefers-reduced-motion:no-preference){
+ :where(nav a,.list a,.skill-map a,.actions a,a.cta,a.outline,button:not(.opening-skip),summary){
+  transition:scale .15s ease,transform .22s ease,border-color .20s,color .18s,background-color .18s,box-shadow .20s;
+ }
+ :where(nav a,.list a,.skill-map a,.actions a,a.cta,a.outline,button:not(.opening-skip),summary):active{scale:.978}
+ @media(hover:hover) and (pointer:fine){
+  :where(.list a,.skill-map a,.actions a,a.cta,a.outline,button.proof):hover{border-color:#f6d18f;box-shadow:0 3px 14px #d5b16a29}
+  :where(.skill-map a,.actions a,a.cta,a.outline):hover{translate:0 -2px}
+ }
+ .golden-feedback{position:fixed!important;display:block!important;pointer-events:none!important;overflow:hidden!important;z-index:2147483000;isolation:isolate;box-sizing:border-box;margin:0!important;padding:0!important;contain:layout paint}
+ .golden-feedback-wave{display:block;position:absolute;pointer-events:none;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle,transparent 0 40%,#ffe5a535 60%,#ffe6af75 84%,#fff2c736 100%);border:1px solid #ffe8b9aa;transform-origin:center;animation:golden-ripple .35s cubic-bezier(.12,.65,.25,1) both;will-change:transform,opacity}
+ .golden-feedback-nav .golden-feedback-wave{inset:0 auto 0 0;width:48%;height:100%;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#ffe7a969,transparent);animation:golden-nav-sheen .35s ease-out both}
+ @keyframes golden-ripple{0%{transform:translate(-50%,-50%) scale(.025);opacity:1}75%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+ @keyframes golden-nav-sheen{from{transform:translateX(-100%) skewX(-16deg);opacity:0}18%{opacity:1}to{transform:translateX(310%) skewX(-16deg);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){.golden-feedback{display:none!important}}
+@media print{.golden-feedback{display:none!important}}

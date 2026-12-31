@@ -1,0 +1,92 @@
+/* Only V9 additions; never replace the V7 animation styles. */
+.radar-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:center;margin-top:17px}
+.radar-card{min-width:0;background:#061e24af;border:1px solid #d4ac6470;border-radius:10px;padding:clamp(13px,2vw,22px);margin:0}
+.radar-card h3{font:700 clamp(17px,1.6vw,22px)/1.4 Display,Georgia,serif;color:#ffdf9f;margin:0;text-align:center}
+.radar-labels{position:relative;max-width:460px;margin:5px auto 0;aspect-ratio:1.07;isolation:isolate}
+.radar-labels img{position:absolute;width:66%;height:auto;left:17%;top:50%;transform:translateY(-50%);z-index:-1}
+.radar-labels span{position:absolute;text-align:center;font-size:clamp(10px,1vw,13px);line-height:1.26;font-weight:700;color:#ffe4b3;width:36%;transform:translate(-50%,-50%)}
+.radar-north{left:50%;top:6%}.radar-ne{left:85%;top:24%}.radar-se{left:85%;top:76%}.radar-south{left:50%;top:94%}.radar-sw{left:15%;top:76%}.radar-nw{left:15%;top:24%}
+.radar-card figcaption{font-size:12px;color:#d9cfb5;text-align:center;line-height:1.55;margin-top:5px}
+.radar-layout .skill-map{grid-template-columns:1fr;gap:10px}
+.radar-layout .skill-map a{padding:10px 13px}
+.radar-layout .skill-map strong{font-size:15px}.radar-layout .skill-map span{font-size:12px}
+.folder-tree{min-width:0;background:#011c20;color:#ffe4b1;border-radius:7px;padding:12px;font-size:13px;font-family:Inter,Arial,sans-serif;line-height:1.8}
+.folder-tree .folder{border:0;margin:0;padding:0;min-width:0}
+.folder-tree .folder summary{padding:5px 0;display:flex;justify-content:flex-start;align-items:center;gap:7px;overflow-wrap:anywhere;line-height:1.5}
+.folder-tree summary:after{content:none}
+.folder-tree summary:before{content:'';border:solid #e9c477;border-width:0 1.5px 1.5px 0;padding:3px;transform:rotate(-45deg);flex:none;margin:0 2px 0 0}
+.folder-tree details[open]>summary:before{transform:rotate(45deg)}
+.folder-tree ul{list-style:none;margin:0 0 0 9px;padding:0 0 0 13px;border-left:1px dashed #dfbe7445}
+.folder-tree li{padding:4px 0;display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.folder-tree li>details{width:100%}
+.folder-symbol{width:16px;height:11px;display:inline-block;background:#ce9b4b;border-radius:2px;position:relative;flex:none}
+.folder-symbol:before{content:'';position:absolute;top:-3px;left:0;width:8px;height:4px;background:#ce9b4b;border-radius:2px 2px 0 0}
+.file-symbol{display:inline-block;width:10px;height:13px;border:1px solid #e9c982;border-radius:2px;flex:none}
+.folder-tree small{font-size:10px;border-radius:4px;background:#80512b70;padding:0 5px;color:#ffe4ad}
+@media(max-width:950px){.radar-layout{grid-template-columns:1fr}.radar-layout .skill-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.radar-layout .skill-map{grid-template-columns:1fr}.radar-card{padding-inline:8px}.radar-labels span{font-size:10px}.radar-labels img{width:61%;left:19.5%}}
+
+/* V10: clean, static chart panels and a standalone academic commitment. */
+.radar-layout{align-items:stretch;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.radar-card,.assessment-card{min-width:0;display:flex;flex-direction:column;justify-content:center;background:#061e24af;border:1px solid #d4ac6470;border-radius:10px;padding:clamp(14px,2vw,22px)}
+.radar-card h3,.assessment-card h3{font:700 clamp(18px,1.8vw,23px)/1.4 Display,Georgia,serif;color:#ffdf9f;margin:0 0 12px;text-align:center}
+.radar-labels{width:100%;flex:none}
+.radar-card figcaption{margin:auto 0 0;padding-top:10px}
+.assessment-list{display:grid;gap:clamp(17px,2vw,25px);margin:10px 0 20px}
+.assessment-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;color:#fff1d5;font-size:clamp(13px,1.15vw,15px);line-height:1.4}
+.assessment-label strong{flex:none;color:#ffdf9f;font-size:15px;font-variant-numeric:tabular-nums}
+.assessment-track,.contribution-track{height:9px;border-radius:999px;background:#29474a;overflow:hidden}
+.assessment-fill{height:100%;display:block;border-radius:inherit;width:var(--score);background:linear-gradient(90deg,#917044,#f0cc83)}
+.assessment-fill.jade{background:linear-gradient(90deg,#487d71,#9ec8b2)}
+.assessment-fill.bronze{background:linear-gradient(90deg,#93663d,#d4a271)}
+.assessment-fill.sun{background:linear-gradient(90deg,#b38742,#f7dc9d)}
+.assessment-fill.sage{background:linear-gradient(90deg,#4e8078,#a7c6ab)}
+.reflection-chapter .assessment-note{color:#d9cfb5;font-size:12px;line-height:1.5;margin:0}
+.evidence-links{margin-top:26px}
+.evidence-links h3{color:#ffdf9f;font-size:16px;margin:0 0 12px}
+.reflection-chapter .evidence-links .skill-map{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reflection-chapter .evidence-links .skill-map a{padding:12px}
+.reflection-chapter .evidence-links .skill-map strong{font-size:14px}
+.reflection-chapter .evidence-links .skill-map span{font-size:12px}
+.academic-pledge{background:linear-gradient(135deg,#103a3cec,#09272bf5 65%);border-color:#caab6b;overflow:hidden}
+.academic-pledge::before{content:"";display:block;height:6px;margin:0 0 24px;background:repeating-linear-gradient(135deg,transparent 0 5px,#b995576b 5px 6px,transparent 6px 12px);border-block:1px solid #b995576b}
+.pledge-heading{display:flex;gap:18px;align-items:center;margin-bottom:20px}
+.pledge-medallion{flex:0 0 62px;height:62px;border-radius:50%;border:1px solid #d7b46c;outline:1px solid #d7b46c70;outline-offset:4px;display:grid;place-items:center;background:repeating-conic-gradient(from 15deg,#c19b5526 0deg 15deg,transparent 15deg 30deg);color:#ffdd96}
+.pledge-medallion span{font-size:34px;line-height:1}
+.academic-pledge .pledge-heading h2{margin:0 0 6px}
+.academic-pledge .pledge-motto{font:italic 15px/1.55 Lora,Georgia,serif;color:#e8cca0;margin:0}
+.pledge-contribution{margin-top:26px;padding:clamp(16px,2.4vw,26px);background:#061e24ad;border:1px solid #caab6b66;border-radius:10px}
+.contribution-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px}
+.contribution-heading h3{font-size:clamp(15px,1.7vw,20px);color:#ffe1a8;margin:0}
+.contribution-heading strong{font:700 clamp(36px,4vw,50px)/1 Display,Georgia,serif;color:#ffdc91}
+.contribution-heading strong span{font-size:.65em}
+.contribution-track{height:12px}.contribution-track span{display:block;width:85%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#927146,#f4d58d)}
+.academic-pledge .contribution-note{margin:12px 0 0;color:#d9cfb5;font-size:13px;line-height:1.65}
+.academic-pledge .pledge-date{margin-top:22px;padding-top:15px;border-top:1px solid #c6a56a55;color:#e9d5ad;font-size:14px}
+@media(max-width:850px){.radar-layout{grid-template-columns:1fr}.radar-labels{max-width:460px}.reflection-chapter .evidence-links .skill-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.reflection-chapter .evidence-links .skill-map{grid-template-columns:1fr}.radar-card{padding-inline:8px}.pledge-heading{gap:12px;align-items:flex-start}.pledge-medallion{flex-basis:42px;height:42px;margin-top:6px}.pledge-medallion span{font-size:24px}.academic-pledge .pledge-motto{font-size:13px}.contribution-heading strong{font-size:36px}}
+
+/* V10.1: six balanced section links and a consistent percentage numeral. */
+.end .reflection-nav{gap:6px}
+.end .reflection-nav a{flex:1 0 auto;text-align:center;padding-inline:10px}
+.end .reflection-flow .reflection-chapter{scroll-margin-top:calc(var(--head) + 82px)}
+.contribution-heading .contribution-value{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:clamp(32px,3.6vw,48px);line-height:1.15;letter-spacing:-.025em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+@media(max-width:850px){.end .reflection-nav a{flex:0 0 auto;padding-inline:9px}}
+@media(max-width:520px){.contribution-heading .contribution-value{font-size:34px}.end .reflection-flow .reflection-chapter{scroll-margin-top:calc(var(--head) + 70px)}}
+
+/* V10.2: original home photograph alongside the poem, with responsive stacking. */
+.poem-fold .poem-panel{grid-template-columns:minmax(0,.88fr) minmax(0,1.35fr);gap:clamp(16px,3vw,36px);align-items:center;justify-items:stretch}
+.poem-fold .poem-memory{margin:0;min-width:0;align-self:center;position:relative}
+.poem-memory-frame{border:1px solid #d6ae6eb0;border-radius:6px;padding:7px;background:#09272bdc;box-shadow:0 12px 30px #00151b75}
+.poem-memory-frame img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:3px}
+.poem-memory figcaption{font:italic clamp(13px,1.3vw,16px)/1.6 Lora,Georgia,serif;color:#e9c98d;text-align:center;margin:15px 0 0}
+.poem-fold .poem-paper{max-width:none;min-width:0;padding:clamp(18px,2.7vw,34px) clamp(8px,1.7vw,24px)}
+.poem-fold .stanza{font-size:clamp(15px,1.72vw,23px);line-height:1.85}
+.radar-card .radar-labels{margin-block:auto}
+@media(max-width:950px){.poem-fold .poem-panel{grid-template-columns:1fr;justify-items:center}.poem-fold .poem-memory{width:min(100%,540px)}.poem-fold .poem-paper{max-width:640px;width:100%}.poem-fold .stanza{font-size:clamp(15px,2.5vw,23px)}}
+@media(max-width:520px){.poem-fold .poem-panel{padding:15px 10px;gap:18px}.poem-memory-frame{padding:4px}.poem-fold .stanza{font-size:clamp(14px,4vw,19px)}.poem-memory figcaption{font-size:13px}}
+
+/* V10.4: avoid stacking root scroll padding on top of reflection anchor offsets. */
+html:has(body.end){scroll-padding-top:0}
+.end .reflection-flow .reflection-chapter{scroll-margin-top:calc(var(--head) + 70px)}
+@media(max-width:520px){.end .reflection-flow .reflection-chapter{scroll-margin-top:calc(var(--head) + 64px)}}
