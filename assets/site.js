@@ -40,16 +40,21 @@ function setShot(n){
  lens.style.scale=scale;
  lens.style.translate=x+'% '+y+'%';
 }
+let filmReady=false;
 function sync(){
- const active=!reduce.matches&&!document.hidden&&!one('dialog[open]');
+ const active=!reduce.matches&&!document.hidden&&!one('dialog[open]')&&!root.classList.contains('pdm-opening-active');
  root.classList.toggle('still',reduce.matches);
  root.classList.toggle('background-idle',!active);
- if(film){if(active)film.play().catch(()=>{});else film.pause();}
+ if(film){if(active&&filmReady)film.play().catch(()=>{});else film.pause();}
 }
 document.addEventListener('visibilitychange',sync);
 all('dialog').forEach(box=>new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['open']}));
 reduce.addEventListener('change',sync);
 window.addEventListener('pageshow',sync);
+window.addEventListener('pdm:opening-end',sync);
+// Allow critical page assets to load before starting the decorative video.
+const enableFilm=()=>setTimeout(()=>{filmReady=true;sync()},1000);
+if(document.readyState==='complete')enableFilm();else window.addEventListener('load',enableFilm,{once:true});
 sync();
 
 const tabs=all('[role="tab"]');
@@ -95,10 +100,11 @@ if(one('.desk')){
  let current,images=[],index=0;
  function select(){
     const id=location.hash.slice(1);
-    current=articles.find(a=>a.id===id)||articles[0];
+    const next=articles.find(a=>a.id===id)||articles[0];
+    if(next===current)return;
+    current=next;
     articles.forEach(a=>{a.hidden=a!==current;a.classList.remove('reveal')});
     current.classList.add('reveal');
-    current.querySelectorAll('[data-enter]').forEach(el=>el.classList.remove('entered-view'));
     if(window.refreshReveals)window.refreshReveals(current);
     menu.forEach(a=>{
        if(a.hash==='#'+current.id)a.setAttribute('aria-current','true');
@@ -115,7 +121,7 @@ if(one('.desk')){
  function change(id){
     if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
     select();
-    window.scrollTo(0,0);
+    window.scrollTo({top:0,left:0,behavior:"instant"});
  }
  picker.onchange=()=>change(picker.value);
  for (const a of menu)a.onclick=e=>{
@@ -182,13 +188,16 @@ if(one('.desk')){
  if(!('IntersectionObserver' in window)||reduce.matches)return;
  root.classList.add('motion-ready');
  const reveal=new IntersectionObserver(entries=>{
+  if(root.classList.contains('pdm-opening-hold-content'))return;
   for(const e of entries)if(e.isIntersecting){e.target.classList.add('entered-view');reveal.unobserve(e.target);}
  },{threshold:0,rootMargin:'0px 0px -24px 0px'});
  window.refreshReveals=(scope=document)=>all('[data-enter]',scope).forEach(el=>{reveal.unobserve(el);reveal.observe(el)});
  window.refreshReveals();
+ window.addEventListener('pdm:opening-reveal',()=>window.refreshReveals());
  const scenes=all('[data-scene]');
  const links=all('.section-nav a');
  const chapterObserver=new IntersectionObserver(entries=>{
+  if(scene==='end')return; // reflection uses the stable, sticky-header-aware navigation below
   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
   if(!visible)return;
   setShot(Number(visible.target.dataset.scene));
@@ -196,6 +205,72 @@ if(one('.desk')){
  },{rootMargin:'-22% 0px -43% 0px',threshold:0});
  scenes.forEach(el=>chapterObserver.observe(el));
  reduce.addEventListener('change',()=>{if(reduce.matches){root.classList.remove('motion-ready');lens.style.scale='';lens.style.translate='';}});
+})();
+
+// Reflection navigation: one active chapter, measured below both sticky bars.
+(() => {
+ const nav=one('.reflection-nav');
+ if(!nav)return;
+ const links=all('a[href^="#"]',nav);
+ const sections=links.map(link=>document.getElementById(link.hash.slice(1)));
+ if(sections.some(section=>!section))return;
+ const header=one('header');
+ let active=-1,frame=0,locked=null,settleTimer=0;
+ function offset(){return (header?header.offsetHeight:0)+nav.offsetHeight+14}
+ function topOf(el){
+  let y=0;
+  for(let node=el;node;node=node.offsetParent)y+=node.offsetTop;
+  return y;
+ }
+ function select(index){
+  if(index===active)return;
+  active=index;
+  links.forEach((link,i)=>i===index?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
+  if(index>=0)setShot(Number(sections[index].dataset.scene));
+ }
+ function update(){
+  frame=0;
+  if(locked!==null)return;
+  const line=window.scrollY+offset()+12;
+  let current=-1;
+  sections.forEach((section,i)=>{if(topOf(section)<=line)current=i});
+  select(current);
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+ function unlock(){locked=null;clearTimeout(settleTimer);schedule()}
+ function settle(){
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(()=>{
+   if(locked===null)return;
+   // Keep the requested chapter active until scrolling has actually stopped.
+   locked=null;schedule();
+  },180);
+ }
+ function go(index,writeHash){
+  const section=sections[index];
+  locked=index;
+  select(index);
+  if(writeHash && location.hash!==links[index].hash)history.pushState(null,'',links[index].hash);
+  window.scrollTo({top:Math.max(0,topOf(section)-offset()),behavior:reduce.matches?'instant':'smooth'});
+  settle();
+ }
+ links.forEach((link,i)=>link.addEventListener('click',event=>{
+  if(event.button!==0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
+  event.preventDefault();go(i,true);
+ }));
+ window.addEventListener('scroll',()=>{if(locked!==null)settle();else schedule()},{passive:true});
+ window.addEventListener('wheel',unlock,{passive:true});
+ window.addEventListener('touchstart',unlock,{passive:true});
+ window.addEventListener('keydown',event=>{
+  if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)&&!event.target.closest('button,a,input,textarea,select,summary'))unlock();
+ });
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('hashchange',()=>{
+  const i=links.findIndex(link=>link.hash===location.hash);
+  if(i>=0)go(i,false);else unlock();
+ });
+ const initial=links.findIndex(link=>link.hash===location.hash);
+ if(initial>=0)requestAnimationFrame(()=>go(initial,false));else schedule();
 })();
 
 if(!reduce.matches && 'IntersectionObserver' in window){
@@ -342,3 +417,13 @@ if(poem){
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)finish()});
  reduce.addEventListener('change',()=>{if(reduce.matches&&playing)finish()});
 })();
+
+// V9: a home link inside the same site must not replay the new entrance.
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const a=event.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;
+ try{const to=new URL(a.href,location.href),here=new URL(location.href);
+ if(to.origin===here.origin&&to.pathname.replace(/[^/]*$/,'')===here.pathname.replace(/[^/]*$/,'')&&/index\.html$/.test(to.pathname)&&!to.hash){
+ sessionStorage.setItem('pdm-v9-nav-home',JSON.stringify({time:Date.now(),href:to.href}));
+ }}catch{}
+});

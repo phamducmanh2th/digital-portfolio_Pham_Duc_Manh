@@ -90,3 +90,10 @@
 html:has(body.end){scroll-padding-top:0}
 .end .reflection-flow .reflection-chapter{scroll-margin-top:calc(var(--head) + 70px)}
 @media(max-width:520px){.end .reflection-flow .reflection-chapter{scroll-margin-top:calc(var(--head) + 64px)}}
+
+/* V10.6: faster project selection without disabling visual transitions. */
+@media(prefers-reduced-motion:no-preference){
+ .work .assignment.reveal{animation-duration:.24s}
+ html.motion-ready .work [data-enter]:not(.entered-view){opacity:.68;transform:translateY(9px)}
+ html.motion-ready .work [data-enter]{transition-duration:.26s,.28s,.2s,.2s;transition-delay:0ms}
+}
